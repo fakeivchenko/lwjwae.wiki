@@ -4,7 +4,7 @@ already has, so the application stays small and starts fast.
 
 In this tutorial, you build a small notes application step by step. By the end, the application
 saves notes in Java, shows them on the page, draws its own title bar, exports notes through a native
-file dialog, and keeps running in the system tray.
+file dialog, keeps running in the system tray, and shows a notification when an export is done.
 
 ![The finished notes application on KDE Plasma and on Windows 11](images/step-4.png)
 
@@ -19,7 +19,8 @@ Each page adds one feature to the notes application and ends with a link to the 
 5. [Draw your own title bar](5.-Draw-your-own-title-bar)
 6. [Export notes through a native dialog](6.-Export-notes-through-a-native-dialog)
 7. [Keep the application in the tray](7.-Keep-the-application-in-the-tray)
-8. [Package the application](8.-Package-the-application)
+8. [Show notifications](8.-Show-notifications)
+9. [Package the application](9.-Package-the-application)
 
 ## Reference
 
