@@ -46,7 +46,7 @@ In `build.gradle.kts`:
 ```kotlin
 plugins {
     application
-    id("dev.ivchenko.lwjwae").version("0.1.0")
+    id("dev.ivchenko.lwjwae").version("0.1.1")
 }
 
 application {
