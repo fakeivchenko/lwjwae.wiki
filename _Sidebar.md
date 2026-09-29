@@ -14,6 +14,18 @@
 10. [Build a native executable](10.-Build-a-native-executable)
 11. [Package the application](11.-Package-the-application)
 
+**Guides**
+
+- [Pass objects through the bridge](Pass-objects-through-the-bridge)
+- [Stream bytes between the page and Java](Stream-bytes-between-the-page-and-Java)
+- [Open several windows](Open-several-windows)
+- [Place and control a window](Place-and-control-a-window)
+- [Make a transparent window](Make-a-transparent-window)
+- [Use the clipboard](Use-the-clipboard)
+- [Show dialogs](Show-dialogs)
+- [Run a single instance](Run-a-single-instance)
+- [Handle links and page loads](Handle-links-and-page-loads)
+
 **Reference**
 
 - [Gradle plugin](Gradle-plugin)

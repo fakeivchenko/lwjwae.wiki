@@ -26,6 +26,26 @@ Each page adds one feature to the notes application and ends with a link to the 
 10. [Build a native executable](10.-Build-a-native-executable)
 11. [Package the application](11.-Package-the-application)
 
+## Guides
+
+Each guide shows one feature beyond the tutorial, with a small application that you can run.
+
+- [Pass objects through the bridge](Pass-objects-through-the-bridge): records and other objects
+  in bindings and events, through a codec.
+- [Stream bytes between the page and Java](Stream-bytes-between-the-page-and-Java): calls that
+  carry bytes, answers that stream, and cancelling them.
+- [Open several windows](Open-several-windows): windows from Java and from pages, and messages
+  between them.
+- [Place and control a window](Place-and-control-a-window): size, place, full screen, on top, the
+  screens, and a window that remembers where it was.
+- [Make a transparent window](Make-a-transparent-window): a widget of any shape over the desktop.
+- [Use the clipboard](Use-the-clipboard): text and images, from Java and from the page.
+- [Show dialogs](Show-dialogs): files and folders to open, and questions.
+- [Run a single instance](Run-a-single-instance): a second start that hands its files to the
+  first.
+- [Handle links and page loads](Handle-links-and-page-loads): where links go, what Java sees of the
+  page, and a development server with hot reload.
+
 ## Reference
 
 - [Gradle plugin](Gradle-plugin): what the plugin does, the short form of a build script, the
