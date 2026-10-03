@@ -22,6 +22,7 @@
 - [Place and control a window](Place-and-control-a-window)
 - [Make a transparent window](Make-a-transparent-window)
 - [Use the clipboard](Use-the-clipboard)
+- [Store data in SQLite](Store-data-in-SQLite)
 - [Show dialogs](Show-dialogs)
 - [Run a single instance](Run-a-single-instance)
 - [Handle page permissions](Handle-page-permissions)
