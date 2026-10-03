@@ -22,6 +22,7 @@
 - [Place and control a window](Place-and-control-a-window)
 - [Make a transparent window](Make-a-transparent-window)
 - [Use the clipboard](Use-the-clipboard)
+- [Follow the theme of the desktop](Follow-the-theme-of-the-desktop)
 - [Use cookies](Use-cookies)
 - [Store data in SQLite](Store-data-in-SQLite)
 - [Show dialogs](Show-dialogs)

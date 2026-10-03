@@ -40,6 +40,8 @@ Each guide shows one feature beyond the tutorial, with a small application that 
   screens, and a window that remembers where it was.
 - [Make a transparent window](Make-a-transparent-window): a widget of any shape over the desktop.
 - [Use the clipboard](Use-the-clipboard): text and images, from Java and from the page.
+- [Follow the theme of the desktop](Follow-the-theme-of-the-desktop): light and dark, in Java and on
+  the page.
 - [Use cookies](Use-cookies): sign a user in from Java, and read what the page sees.
 - [Store data in SQLite](Store-data-in-SQLite): a database in one file, from Java and from the page.
 - [Show dialogs](Show-dialogs): files and folders to open, and questions.
