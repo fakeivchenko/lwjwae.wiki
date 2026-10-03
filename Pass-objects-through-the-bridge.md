@@ -94,8 +94,22 @@ The application finds the codec on the classpath by itself. Without the plugin, 
 ## In a native image
 
 A codec reads and creates the records through reflection, which a native image allows only for
-the classes that its metadata names. List every type that crosses the bridge, and the types that
-they hold, in `src/main/resources/META-INF/native-image/GROUP/NAME/reachability-metadata.json`:
+the classes that its metadata names. Mark the outermost type that crosses the bridge with
+`@BridgeType`:
+
+```java
+@BridgeType
+public record Task(String title, boolean done) {}
+```
+
+The `lwjwae-processor` annotation processor writes the metadata for it and for every type that it
+holds: the components of a record, the fields of a class, the type arguments of a `List<Task>`.
+The [Gradle plugin](Gradle-plugin) adds the processor from lwjwae 0.8.0, so there is nothing else
+to do.
+
+Without the plugin, or with an older lwjwae, add the processor to `annotationProcessor` yourself, or
+list every type that crosses the bridge, and the types that they hold, in
+`src/main/resources/META-INF/native-image/GROUP/NAME/reachability-metadata.json`:
 
 ```json
 {
