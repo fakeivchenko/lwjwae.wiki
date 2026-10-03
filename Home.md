@@ -43,6 +43,8 @@ Each guide shows one feature beyond the tutorial, with a small application that 
 - [Show dialogs](Show-dialogs): files and folders to open, and questions.
 - [Run a single instance](Run-a-single-instance): a second start that hands its files to the
   first.
+- [Handle page permissions](Handle-page-permissions): the camera and the microphone, denied until
+  Java says yes.
 - [Handle links and page loads](Handle-links-and-page-loads): where links go, what Java sees of the
   page, and a development server with hot reload.
 

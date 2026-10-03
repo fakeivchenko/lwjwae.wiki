@@ -24,6 +24,7 @@
 - [Use the clipboard](Use-the-clipboard)
 - [Show dialogs](Show-dialogs)
 - [Run a single instance](Run-a-single-instance)
+- [Handle page permissions](Handle-page-permissions)
 - [Handle links and page loads](Handle-links-and-page-loads)
 
 **Reference**
