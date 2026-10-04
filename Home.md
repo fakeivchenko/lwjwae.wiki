@@ -40,6 +40,7 @@ Each guide shows one feature beyond the tutorial, with a small application that 
   screens, and a window that remembers where it was.
 - [Make a transparent window](Make-a-transparent-window): a widget of any shape over the desktop.
 - [Use the clipboard](Use-the-clipboard): text and images, from Java and from the page.
+- [Handle dropped files](Handle-dropped-files): the paths of files that land on a window.
 - [Zoom the page](Zoom-the-page): from Java, with one call.
 - [Set the window icon](Set-the-window-icon): from the parameters, and from Java at any time.
 - [Follow the theme of the desktop](Follow-the-theme-of-the-desktop): light and dark, in Java and on

@@ -22,6 +22,7 @@
 - [Place and control a window](Place-and-control-a-window)
 - [Make a transparent window](Make-a-transparent-window)
 - [Use the clipboard](Use-the-clipboard)
+- [Handle dropped files](Handle-dropped-files)
 - [Zoom the page](Zoom-the-page)
 - [Set the window icon](Set-the-window-icon)
 - [Follow the theme of the desktop](Follow-the-theme-of-the-desktop)
