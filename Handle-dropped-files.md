@@ -54,9 +54,9 @@ lwjwae.files.listen(({ paths, x, y }) => {
 });
 ```
 
-`listen` resolves to the function that stops the listener. The payload has the same `paths`, `x`, and
-`y` as the Java event. The ordinary events of the page, `dragenter`, `dragover`, `dragleave`, and
-`drop`, still come, and are the place to light up the drop zone:
+`listen` resolves to the function that stops the listener. The payload has the same `paths`, `x`,
+and `y` as the Java event. The ordinary events of the page, `dragenter`, `dragover`, `dragleave`,
+and `drop`, still come, and are the place to light up the drop zone:
 
 ```js
 addEventListener("dragenter", () => zone.classList.add("over"));
@@ -81,15 +81,15 @@ so the window stays where it is and the file goes to the listeners only.
 | Platform | How the paths come |
 |---|---|
 | Windows | The script that lwjwae adds to every page posts the files of each `drop` to the host, and WebView2 gives the host their full paths. The runtime must be 1.0.1264 or later |
-| macOS | Not yet: the event never comes. The page keeps the files of the browser, and the window doesn't open them |
+| macOS | The web view reads the file URLs on the pasteboard of the drag as it takes the drop, and the place comes from the `drop` event of the page. Finder hands references to files, which arrive as their paths |
 | Linux, GTK 3 | The `text/uri-list` of the drop. A file that lives only in a remote location, which the file manager mounted, is left out |
-| Linux, GTK 4 | Not yet, as on macOS |
+| Linux, GTK 4 | The window reads the files that the drag offers as it comes over the page, and the place comes from the `drop` event of the page. A file that isn't local is left out |
 
 ## Good to know
 
-- `x` and `y` are in the pixels of the platform, before the zoom of the page, from the top left of
-  the page. Use them to tell which element of your own layout got the files, with care at a zoom
-  other than 1.
+- `x` and `y` are where the pointer was, from the top left of the page. On Windows, macOS, and
+  GTK 4 they are the `clientX` and `clientY` of the `drop` event, so
+  `document.elementFromPoint(x, y)` finds the element that got the files at any zoom. GTK 3
+  measures them in the pixels of the window, which are the pixels of the page only at a zoom of 1.
 - A folder arrives as one path. Walk it in Java, with `Files.walk`, to get its files.
-- Paths with spaces, `#`, `%`, and `&` arrive the way they are on the
-  disk.
+- Paths with spaces, `#`, `%`, and `&` arrive the way they are on the disk.

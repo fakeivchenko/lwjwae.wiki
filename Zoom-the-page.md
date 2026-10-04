@@ -38,10 +38,10 @@ public class PageZoom {
 }
 ```
 
-`window.zoom(factor)` takes a factor: 1 is 100%, 1.5 is 150%, and 0.75 is 75%. `window.zoom()` reads
-the zoom that the engine shows now. A factor outside `Window.MINIMUM_ZOOM`, 0.25, and
-`Window.MAXIMUM_ZOOM`, 5, throws `IllegalArgumentException`, and so does `NaN`, so clamp a value that
-you compute, as above.
+`window.zoom(factor)` takes a factor: 1 is 100%, 1.5 is 150%, and 0.75 is 75%. `window.zoom()`
+reads the zoom that the engine shows now. A factor outside `Window.MINIMUM_ZOOM`, 0.25, and
+`Window.MAXIMUM_ZOOM`, 5, throws `IllegalArgumentException`, and so does `NaN`, so clamp a value
+that you compute, as above.
 
 The page calls the binding like any other:
 
