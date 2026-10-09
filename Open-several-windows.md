@@ -91,6 +91,60 @@ document.querySelector("#close").addEventListener("click", () => lwjwae.close())
 
 `lwjwae.open` resolves to the id of the new window, which `application.window(id)` finds in Java.
 
+## Open child and modal windows
+
+A window can belong to another one. A child window, such as a palette, stays above its parent,
+opens centered over it unless it has a position, and closes with it. A modal window, such as a
+preferences dialog, also keeps the user from its parent until it closes, while the other windows of
+the application stay usable.
+
+![An editor with its palette and a modal Preferences window, on Linux and on Windows 11](images/guide-child.png)
+
+Java opens the palette as a child of the editor with `parent`:
+
+```java
+public class ChildWindows {
+  public static void main(String[] args) {
+    try (Application application = Application.create()) {
+      Window editor =
+          application.show(
+              WindowParameters.builder()
+                  .title("Editor")
+                  .size(new WindowSize(640, 440))
+                  .position(new WindowPosition(80, 80))
+                  .resource("child/editor.html")
+                  .build());
+      application.show(
+          WindowParameters.builder()
+              .title("Palette")
+              .size(new WindowSize(220, 300))
+              .position(new WindowPosition(740, 80))
+              .parent(editor)
+              .resource("child/palette.html")
+              .build());
+      application.run();
+    }
+  }
+}
+```
+
+The editor opens Preferences from its page with `modal: true`, which makes the window that calls
+the parent. `child: true` opens a child that isn't modal:
+
+```js
+document.querySelector("#preferences").addEventListener("click", () =>
+  lwjwae.open({ title: "Preferences", width: 380, height: 260, resource: "child/preferences.html", modal: true }));
+```
+
+In Java, `.parent(window).modal(true)` does the same, and `window.parent()` tells which window a
+window belongs to. A modal window needs a parent.
+
+| Platform | A child window | A modal window |
+|---|---|---|
+| Windows | A window owned by its parent. | The owner is turned off with `EnableWindow` while the window is open. |
+| macOS | A child window of AppKit, which moves with its parent. | A sheet of its parent. |
+| Linux, GTK 3 and GTK 4 | A transient window of its parent. | A window group of its own, so it blocks only its parent. |
+
 ## Good to know
 
 - `Post` goes through the codec, so the application needs one; see

@@ -76,3 +76,7 @@ bindings, events, and calls work as they do from the resources. Without the vari
 application loads its resources as it ships, so the code stays the same in both modes. For a Vite
 project, set `base: "./"` in `vite.config.js`, so that its build loads from the resources with
 relative paths.
+
+With the [Gradle plugin](Gradle-plugin#build-the-page-with-npm) and a frontend in `frontend/`,
+`./gradlew runDev` starts the server, sets the variable, and stops the server when the window
+closes.

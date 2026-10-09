@@ -5,7 +5,7 @@ its default in the comment. For what the plugin does and the short forms, see th
 ```kotlin
 lwjwae {
     managed = true                        // false: add nothing, declare the dependencies and the processor yourself
-    version = "0.7.1"                     // lwjwae-core and the backends; default: the plugin's
+    version = "0.11.0"                    // lwjwae-core and the backends; default: the plugin's
     codecsVersion = "0.1.3"               // the codec modules; default: the plugin's
     backends = Backends.CURRENT_PLATFORM  // or ALL, NONE
     linuxBackend = LinuxBackend.GTK3      // or GTK4: GTK 4 and WebKitGTK 6.0
@@ -22,6 +22,8 @@ lwjwae {
     maxHeapSize = "64m"                   // -R:MaxHeapSize; "" leaves it unset
     toolchainDetection = false            // true: find a GraalVM through Gradle toolchains instead of GRAALVM_HOME
     buildArgs.add("--verbose")            // appended to the native-image command line
+    urlScheme("notes")                    // links that the packages register; Application.onOpen hears them
+    fileType("note")                      // files that they register; or fileType("md", "text/markdown", "Markdown")
 
     windows {
         icon = file("custom.ico")         // a ready-made .ico instead of the one rendered from icon
@@ -33,6 +35,12 @@ lwjwae {
         copyright = "(c) Example"
         version = "1.2.3"                 // default: the project version
         resourceScript = file("custom.rc")   // replaces the generated script
+        signing {                         // off until a certificate is set
+            certificateThumbprint = "0123...4567"   // SHA-1 of a certificate in the store of the user
+            certificateFile = file("certificate.pfx")   // or a .pfx file
+            certificatePassword = "..."   // default: lwjwae.windowsCertificatePassword, then LWJWAE_WINDOWS_CERTIFICATE_PASSWORD
+            timestampUrl = "http://timestamp.digicert.com"
+        }
     }
 
     macos {
@@ -41,10 +49,40 @@ lwjwae {
         version = "1.2.3"                 // default: the project version
         infoPlist = file("Info.plist")    // replaces the generated property list
         signingIdentity = "Developer ID Application: Example (TEAMID)"   // codesign the bundle; unset: unsigned
+        hardenedRuntime = true            // notarization requires it
+        entitlements = file("entitlements.plist")   // for the signature; unset: none
+        notarization {                    // off until one of the three ways in is set
+            keychainProfile = "notary"    // a profile of xcrun notarytool store-credentials
+            apiKey = file("AuthKey_ABC123.p8")   // or an API key of App Store Connect
+            apiKeyId = "ABC123"
+            apiIssuer = "UUID"
+            appleId = "dev@example.com"   // or an Apple ID
+            teamId = "TEAMID"
+            password = "..."              // default: lwjwae.notaryPassword, then LWJWAE_NOTARY_PASSWORD
+        }
+    }
+
+    frontend {                            // on when the directory has a package.json
+        enabled = true
+        directory = file("frontend")
+        outputDirectory = file("frontend/dist")
+        resourcePath = "app"              // window.loadResource("app/index.html")
+        buildScript = "build"             // npm run build
+        devScript = "dev"                 // npm run dev, for runDev
+        devServerUrl = "http://localhost:5173"   // what runDev waits for and loads
+    }
+
+    updates {                             // unset manifestUrl: no updater
+        manifestUrl = "https://example.com/notes/manifest.json"
+        publicKey = "MCowBQYDK2VwAyEA..."   // from generateUpdateKeys
+        privateKey = "..."                // default: lwjwae.updatePrivateKey, then LWJWAE_UPDATE_PRIVATE_KEY
+        notes = "What changed"            // default: nothing
+        minimumVersion = "1.0.0"          // older versions see the update as mandatory; default: unset
+        directory = file("build/lwjwae/update")   // the release directory
     }
 
     packaging {
-        all()                             // every format on; one by one: deb(), appImage(), dmg(), msi()
+        all()                             // every format on; one by one: deb(), arch(), appImage(), dmg(), msi()
         description = "One line about the app"   // default: the project description, or displayName
         homepage = "https://example.com"
         categories = listOf("Utility")    // the Linux menu categories
@@ -56,6 +94,14 @@ lwjwae {
             section = "utils"
             priority = "optional"
             version = "1.2.3"             // default: the project version
+        }
+        arch {
+            packageName = "my-app"        // default: imageName, lowercased
+            packager = "Example <hello@example.com>"   // default: vendor
+            depends = listOf("gtk3", "webkit2gtk-4.1")   // default: the packages of linuxBackend
+            licenses = listOf("Apache-2.0")   // SPDX identifiers; default: none
+            version = "1.2.3"             // pkgver; default: the project version, - as _
+            release = "1"                 // pkgrel
         }
         appImage {
             fileName = "my-app"           // default: imageName
@@ -84,6 +130,26 @@ at the top of `build.gradle.kts`, or write the full name, such as
 
 `graalvmNative {}` of the Native Build Tools plugin stays available for anything that isn't listed.
 
+The passwords and the private key have defaults that read a Gradle property, such as
+`-Plwjwae.notaryPassword=...` or a line in `~/.gradle/gradle.properties`, and then an environment
+variable, so they stay out of the build script and the repository.
+
+## Signing
+
+`windows.signing` signs with a certificate in the store of the user, by `certificateThumbprint`, or
+with a `.pfx` file, by `certificateFile` and `certificatePassword`. With neither, nothing is signed.
+
+`macos.notarization` takes one of three ways into the notary service of Apple:
+
+| Settings | When to use it |
+|---|---|
+| `keychainProfile` | On a Mac of your own, after `xcrun notarytool store-credentials` saved the profile. |
+| `apiKey`, `apiKeyId`, `apiIssuer` | In CI, with an API key of App Store Connect. |
+| `appleId`, `teamId`, `password` | With an Apple ID and an app-specific password. |
+
+Notarization needs `signingIdentity` and the hardened runtime. See
+[Gradle plugin](Gradle-plugin#sign-the-packages).
+
 ## Dependencies
 
 `Backends.CURRENT_PLATFORM` selects `lwjwae-windows`, `lwjwae-macos`, or the backend of
@@ -102,6 +168,7 @@ distributions that ship WebKitGTK 6.0 without 4.1; the `Depends` of the `.deb` f
 | `windows.companyName` | `vendor`, without the address |
 | `macos.bundleName`, which also names the `.app` | `displayName` |
 | `packaging.deb.maintainer` | `vendor`, when it has an address in `<>`; the `.deb` needs one |
+| `packaging.arch.packager` | `vendor`, or else `Unknown Packager` |
 | `packaging.msi.manufacturer` | `vendor`, without the address, or else `displayName` |
 | `packaging.msi.productName` | `displayName` |
 | `packaging.description` | The project `description`, or else `displayName` |

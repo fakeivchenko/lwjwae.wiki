@@ -57,3 +57,7 @@ and the file shows up in the first window, while the second start ends.
 - macOS: the socket is in the temporary directory of the user.
 - Linux: the socket is in `$XDG_RUNTIME_DIR`. On Wayland, the window may only ask for attention
   rather than come forward, as the compositor decides.
+
+To hear of the links and the files that the system opens with the application, such as from a
+double click in the file manager, use `application.onOpen`; see
+[Open your own links and files](Open-your-own-links-and-files).
