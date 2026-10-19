@@ -7,7 +7,7 @@ and the packaging scripts that an application would otherwise keep by hand.
 - **Dependencies.** `lwjwae-core` to compile against, the backend of the machine that runs the
   build at runtime, a codec from [lwjwae-codecs](https://github.com/fakeivchenko/lwjwae-codecs) when
   you ask for one, and the `lwjwae-processor` annotation processor for `@BridgeType`. The versions
-  come with the plugin, so there is nothing to keep in sync.
+  are pinned in `lwjwae.properties`, see [Pin the versions of lwjwae](#pin-the-versions-of-lwjwae).
 - **The JVM.** `gradle run` gets `--enable-native-access=ALL-UNNAMED`, even when the build script
   sets its own `applicationDefaultJvmArgs`.
 - **The native image.** The plugin applies the GraalVM Native Build Tools plugin and configures
@@ -198,6 +198,35 @@ network. Instead of a profile that `xcrun notarytool store-credentials` keeps in
 app-specific password from `LWJWAE_NOTARY_PASSWORD`. For an application that needs an entitlement
 under the hardened runtime, such as the camera, set `entitlements = file("entitlements.plist")`.
 
+## Pin the versions of lwjwae
+
+The first build of a project pins the newest releases of lwjwae and of the codecs in
+`lwjwae.properties` at the root of the build:
+
+```properties
+version=0.12.0
+codecsVersion=0.1.4
+```
+
+Every build after that uses these versions, whatever comes out later and whichever version of the
+plugin builds the project, so a release that changes the API can't break a build on its own. Keep
+the file in the repository, next to the build script.
+
+To move to the newest releases, run:
+
+```sh
+./gradlew lwjwaeUpgrade
+```
+
+It rewrites the file and prints what changed. Read the release notes of lwjwae before you commit
+it.
+
+- Offline, or when the repository of lwjwae can't be reached, the first build pins the versions
+  that the plugin was released with.
+- `version` and `codecsVersion` in the `lwjwae {}` block win over the file.
+- The Gradle property `lwjwae.repository` points the plugin at another repository, such as a
+  mirror.
+
 ## Register links and files
 
 `urlScheme("notes")` and `fileType("note")` register a scheme of links and a type of files in
@@ -244,6 +273,7 @@ that don't apply step aside. Where both WebKitGTK versions are installed, the GT
 | `packageDmg` | macOS | `build/lwjwae/dist/*.dmg` |
 | `packageMsi` | Windows | `build/lwjwae/dist/*.msi` |
 | `packageAll` | The formats that are turned on, on the current platform | All of the above that apply |
+| `lwjwaeUpgrade` | Any platform | `lwjwae.properties` with the newest releases |
 | `generateUpdateKeys` | Any platform | A new pair of keys, printed |
 | `generateUpdateProperties` | Any platform, with `updates {}`; before the resources | `META-INF/lwjwae/update.properties` among the resources |
 | `packageUpdate` | Any platform, with `updates {}` | `build/lwjwae/update/PLATFORM.msi`, `.zip`, or `.AppImage` |

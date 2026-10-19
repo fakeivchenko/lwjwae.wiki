@@ -56,6 +56,11 @@ didn't sign for.
 `minimumVersion = "1.0.0"` in `updates {}` marks every older version, which then sees the update as
 `mandatory`. What the application does with that is up to you.
 
+`validFor = Duration.ofDays(30)` in `updates {}` makes the manifest expire 30 days after
+`updateManifest` signs it, and the application refuses it after that. Someone who serves an old
+manifest can then hold the application on an old version for that long at most. Sign the release
+again before the time runs out; without `validFor`, the manifest never expires.
+
 ## Find and install an update from Java
 
 ```java

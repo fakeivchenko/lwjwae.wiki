@@ -5,8 +5,8 @@ its default in the comment. For what the plugin does and the short forms, see th
 ```kotlin
 lwjwae {
     managed = true                        // false: add nothing, declare the dependencies and the processor yourself
-    version = "0.11.0"                    // lwjwae-core and the backends; default: the plugin's
-    codecsVersion = "0.1.3"               // the codec modules; default: the plugin's
+    version = "0.12.0"                    // lwjwae-core and the backends; default: from lwjwae.properties
+    codecsVersion = "0.1.4"               // the codec modules; default: from lwjwae.properties
     backends = Backends.CURRENT_PLATFORM  // or ALL, NONE
     linuxBackend = LinuxBackend.GTK3      // or GTK4: GTK 4 and WebKitGTK 6.0
     codec = Codec.NONE                    // or JACKSON, GSON, JSONB; shortcuts: jackson(), gson(), jsonb()
@@ -78,6 +78,7 @@ lwjwae {
         privateKey = "..."                // default: lwjwae.updatePrivateKey, then LWJWAE_UPDATE_PRIVATE_KEY
         notes = "What changed"            // default: nothing
         minimumVersion = "1.0.0"          // older versions see the update as mandatory; default: unset
+        validFor = Duration.ofDays(30)    // the manifest expires that long after updateManifest; default: never
         directory = file("build/lwjwae/update")   // the release directory
     }
 
