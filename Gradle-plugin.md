@@ -54,7 +54,7 @@ In `build.gradle.kts`:
 ```kotlin
 plugins {
     application
-    id("dev.ivchenko.lwjwae").version("0.3.1")
+    id("dev.ivchenko.lwjwae").version("0.4.0")
 }
 
 application {
@@ -297,10 +297,10 @@ repositories {
 }
 
 dependencies {
-    implementation("dev.ivchenko.lwjwae:lwjwae-core:0.11.0")
-    runtimeOnly("dev.ivchenko.lwjwae:lwjwae-gtk:0.11.0")
-    runtimeOnly("dev.ivchenko.lwjwae:lwjwae-windows:0.11.0")
-    runtimeOnly("dev.ivchenko.lwjwae:lwjwae-macos:0.11.0")
+    implementation("dev.ivchenko.lwjwae:lwjwae-core:0.12.0")
+    runtimeOnly("dev.ivchenko.lwjwae:lwjwae-gtk:0.12.0")
+    runtimeOnly("dev.ivchenko.lwjwae:lwjwae-windows:0.12.0")
+    runtimeOnly("dev.ivchenko.lwjwae:lwjwae-macos:0.12.0")
 }
 
 application {
