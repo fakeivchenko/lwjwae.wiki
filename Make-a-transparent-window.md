@@ -9,16 +9,22 @@ over the desktop as a rounded, half-transparent card that the user moves by drag
 ```java
 public class Transparent {
   public static void main(String[] args) {
-    Application.launch(
-        WindowParameters.builder()
-            .title("Clock")
-            .size(new WindowSize(300, 150))
-            .position(new WindowPosition(80, 80))
-            .decorated(false)
-            .transparent(true)
-            .alwaysOnTop(true)
-            .resource("transparent/index.html")
-            .build());
+    // The close button of the page closes the window through lwjwae.window.
+    ApplicationParameters parameters =
+        ApplicationParameters.builder().pageCapabilities(Set.of(PageCapability.WINDOW)).build();
+    try (Application application = Application.create(parameters)) {
+      application.show(
+          WindowParameters.builder()
+              .title("Clock")
+              .size(new WindowSize(300, 150))
+              .position(new WindowPosition(80, 80))
+              .decorated(false)
+              .transparent(true)
+              .alwaysOnTop(true)
+              .resource("transparent/index.html")
+              .build());
+      application.run();
+    }
   }
 }
 ```

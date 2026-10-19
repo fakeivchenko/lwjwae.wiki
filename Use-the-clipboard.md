@@ -26,14 +26,17 @@ image was copied.
 ```java
 public class ClipboardGuide {
   public static void main(String[] args) {
-    Application.launch(
-        WindowParameters.of("Clipboard", 560, 460),
-        window -> {
-          Clipboard clipboard = window.application().clipboard();
-          window.bind("copyLogo", Void.class, _ -> ClipboardGuide.copyLogo(clipboard));
-          window.bind("pasteImage", Void.class, _ -> ClipboardGuide.pasteImage(clipboard));
-          window.loadResource("clipboard/index.html");
-        });
+    ApplicationParameters parameters =
+        ApplicationParameters.builder().pageCapabilities(Set.of(PageCapability.CLIPBOARD)).build();
+    try (Application application = Application.create(parameters)) {
+      Window window = application.open(WindowParameters.of("Clipboard", 560, 460));
+      Clipboard clipboard = window.application().clipboard();
+      window.bind("copyLogo", Void.class, _ -> ClipboardGuide.copyLogo(clipboard));
+      window.bind("pasteImage", Void.class, _ -> ClipboardGuide.pasteImage(clipboard));
+      window.loadResource("clipboard/index.html");
+      window.show();
+      application.run();
+    }
   }
 
   private static Void copyLogo(Clipboard clipboard) {

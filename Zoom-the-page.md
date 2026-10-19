@@ -28,19 +28,19 @@ public class PageZoom {
   private static String zoom(Window window, String step) {
     double zoom =
         switch (step) {
-          case "in" -> window.zoom() + 0.25;
-          case "out" -> window.zoom() - 0.25;
+          case "in" -> window.webView().zoom() + 0.25;
+          case "out" -> window.webView().zoom() - 0.25;
           default -> 1.0;
         };
-    window.zoom(Math.clamp(zoom, Window.MINIMUM_ZOOM, Window.MAXIMUM_ZOOM));
-    return Double.toString(window.zoom());
+    window.webView().zoom(Math.clamp(zoom, WebView.MINIMUM_ZOOM, WebView.MAXIMUM_ZOOM));
+    return Double.toString(window.webView().zoom());
   }
 }
 ```
 
-`window.zoom(factor)` takes a factor: 1 is 100%, 1.5 is 150%, and 0.75 is 75%. `window.zoom()`
-reads the zoom that the engine shows now. A factor outside `Window.MINIMUM_ZOOM`, 0.25, and
-`Window.MAXIMUM_ZOOM`, 5, throws `IllegalArgumentException`, and so does `NaN`, so clamp a value
+`window.webView().zoom(factor)` takes a factor: 1 is 100%, 1.5 is 150%, and 0.75 is 75%. `zoom()`
+reads the zoom that the engine shows now. A factor outside `WebView.MINIMUM_ZOOM`, 0.25, and
+`WebView.MAXIMUM_ZOOM`, 5, throws `IllegalArgumentException`, and so does `NaN`, so clamp a value
 that you compute, as above.
 
 The page calls the binding like any other:
@@ -67,7 +67,7 @@ origins included, and a window opened later starts at 100%.
 Only Java. A browser lets the user zoom with Ctrl and the wheel, and with Ctrl and the plus and
 minus keys; WebView2 does that by default. lwjwae turns it off there, so that the zoom is the same
 on every backend and a page can't end up at a zoom that Java didn't choose. To give the user keys,
-put zoom entries with accelerators in a menu (`MenuItem.of(...)`), and call `window.zoom` from them.
+put zoom entries with accelerators in a menu (`MenuItem.of(...)`), and call `window.webView().zoom` from them.
 
 | Platform | What zooms |
 |---|---|

@@ -15,7 +15,11 @@ name. Without a name, the application has no data directory, and `application.st
 public class Notes {
   public static void main(String[] args) {
     // The name gives the application a data directory, and the store a place in it.
-    ApplicationParameters parameters = ApplicationParameters.builder().name("Notes").build();
+    ApplicationParameters parameters =
+        ApplicationParameters.builder()
+            .name("Notes")
+            .pageCapabilities(Set.of(PageCapability.STORE))
+            .build();
     try (Application application = Application.create(parameters)) {
       Store store = application.store();
       store.executeScript(
@@ -61,7 +65,8 @@ yet.
 
 ## Read and write from the page
 
-The page reaches the store as `lwjwae.store`. It needs no binding and no setup.
+The page reaches the store as `lwjwae.store`. It needs no binding, only
+`PageCapability.STORE` in the parameters of the application, as above.
 
 ```js
 const store = lwjwae.store;

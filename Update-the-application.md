@@ -105,7 +105,8 @@ server. A real application needs nothing of the kind: it gets the URL and the ke
 
 ## Find and install an update from the page
 
-`lwjwae.updates` does the same in two calls:
+`lwjwae.updates` does the same in two calls, once the application grants the page
+`PageCapability.UPDATES` in `ApplicationParameters.pageCapabilities`:
 
 ```js
 const update = await lwjwae.updates.check();

@@ -18,7 +18,7 @@ public class PermissionsGuide {
     Application.launch(
         WindowParameters.of("Camera", 560, 460),
         window -> {
-          window.permissionHandler(PermissionsGuide::decide);
+          window.webView().permissionHandler(PermissionsGuide::decide);
           window.loadResource("permissions/index.html");
         });
   }
@@ -40,7 +40,7 @@ for every request that reached the handler. The pictures above come from a test 
 machines that took them have none. The origin is the one of the page, `app://local` on Linux and
 `http://app.localhost` on Windows, in the form of `scheme://host`, without the path.
 
-Without `permissionHandler`, or with `null`, every request is denied: `getUserMedia` fails on the
+Without `webView().permissionHandler`, or with `null`, every request is denied: `getUserMedia` fails on the
 page with `NotAllowedError`, as if the user had clicked **Block**.
 
 ```js

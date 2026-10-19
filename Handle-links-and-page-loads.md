@@ -8,7 +8,7 @@ page and read from it, and points the window at a development server with hot re
 ## Links that leave the application
 
 A link to another site, a `mailto:` link, a link with `target="_blank"`, and `window.open` of such
-a URL go to the browser, or to the mail application, by default. `externalLinkHandler` decides
+a URL go to the browser, or to the mail application, by default. `window.webView().externalLinkHandler` decides
 instead:
 
 ```java
@@ -18,14 +18,14 @@ public class Links {
         WindowParameters.of("Links", 600, 440),
         window -> {
           // Instead of the browser of the system, which is the default: show where a link went.
-          window.externalLinkHandler(url -> window.emit("left", url));
+          window.webView().externalLinkHandler(url -> window.emit("left", url));
           window.onLoad(
               event -> {
                 if (event.state() == LoadState.FINISHED) {
                   window.eval("document.title").thenAccept(title -> window.emit("loaded", title));
                 }
               });
-          window.devToolsEnabled(true);
+          window.webView().devToolsEnabled(true);
           window.loadResource("links/index.html");
         });
   }
@@ -57,7 +57,7 @@ To open a URL from Java, as a link would, call `application.openExternal(url)`.
 - `eval(script)` runs a script in the page and resolves to its result as text, or fails with the
   error of the script. Prefer a binding or an event for anything that the page does on purpose;
   `eval` is for a look from outside.
-- `devToolsEnabled(true)` adds **Inspect** to the context menu of the page. Leave it off in a
+- `webView().devToolsEnabled(true)` adds **Inspect** to the context menu of the page. Leave it off in a
   release.
 
 ## Develop the page with hot reload

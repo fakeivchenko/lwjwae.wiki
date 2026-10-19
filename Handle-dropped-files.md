@@ -8,23 +8,26 @@ lists what lands on it, and Java counts the files.
 
 ## Hear a drop in Java
 
-`window.onFileDrop` calls a listener with a `FileDropEvent` when the user drops files from the file
+`window.webView().onFileDrop` calls a listener with a `FileDropEvent` when the user drops files from the file
 manager onto the page:
 
 ```java
 public class Drops {
   public static void main(String[] args) {
-    Application.launch(
-        WindowParameters.of("Drop", 560, 400),
-        window -> {
-          window.onFileDrop(
-              event ->
-                  window.emit(
-                      "heard",
-                      "Java heard %d files at %d, %d"
-                          .formatted(event.paths().size(), event.x(), event.y())));
-          window.loadResource("drop/index.html");
-        });
+    ApplicationParameters parameters =
+        ApplicationParameters.builder().pageCapabilities(Set.of(PageCapability.FILES)).build();
+    try (Application application = Application.create(parameters)) {
+      Window window = application.open(WindowParameters.of("Drop", 560, 400));
+      window.webView().onFileDrop(
+          event ->
+              window.emit(
+                  "heard",
+                  "Java heard %d files at %d, %d"
+                      .formatted(event.paths().size(), event.x(), event.y())));
+      window.loadResource("drop/index.html");
+      window.show();
+      application.run();
+    }
   }
 }
 ```

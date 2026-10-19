@@ -7,15 +7,15 @@ in the colors of the desktop, and Java prints every switch.
 
 ## Read the theme in Java
 
-`application.theme()` returns a `SystemTheme`, `LIGHT` or `DARK`. `onThemeChange` calls a listener
+`application.theme().current()` returns a `SystemTheme`, `LIGHT` or `DARK`. `onChange` calls a listener
 when the user switches:
 
 ```java
 public class Themes {
   public static void main(String[] args) {
     try (Application application = Application.create()) {
-      application.bind("javaTheme", _ -> application.theme().pageName());
-      application.onThemeChange(theme -> System.out.println("The desktop is now " + theme));
+      application.bind("javaTheme", _ -> application.theme().current().pageName());
+      application.theme().onChange(theme -> System.out.println("The desktop is now " + theme));
       application.show(
           WindowParameters.builder()
               .title("Theme")

@@ -8,12 +8,17 @@ message.
 ## Open windows from Java
 
 `Application.launch` is the short form for one window. For more, create the application, show the
-windows, and run it:
+windows, and run it. The board opens notes from the page, and a note closes itself, so the pages
+need `PageCapability.OPEN_WINDOWS` and `PageCapability.WINDOW`:
 
 ```java
 public class Windows {
   public static void main(String[] args) {
-    try (Application application = Application.create()) {
+    ApplicationParameters parameters =
+        ApplicationParameters.builder()
+            .pageCapabilities(Set.of(PageCapability.OPEN_WINDOWS, PageCapability.WINDOW))
+            .build();
+    try (Application application = Application.create(parameters)) {
       // A binding of the application reaches every window, and learns which one called.
       application.bind(
           "post",
@@ -105,7 +110,10 @@ Java opens the palette as a child of the editor with `parent`:
 ```java
 public class ChildWindows {
   public static void main(String[] args) {
-    try (Application application = Application.create()) {
+    // The editor opens its Preferences from the page.
+    ApplicationParameters parameters =
+        ApplicationParameters.builder().pageCapabilities(Set.of(PageCapability.OPEN_WINDOWS)).build();
+    try (Application application = Application.create(parameters)) {
       Window editor =
           application.show(
               WindowParameters.builder()

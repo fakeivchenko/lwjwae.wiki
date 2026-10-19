@@ -9,31 +9,33 @@ guide, an export fills the bar on the icon, and a button puts a count on it.
 ```java
 public class Taskbar {
   public static void main(String[] args) {
-    Application.launch(
-        WindowParameters.of("Export", 560, 360),
-        window -> {
-          Application application = window.application();
-          window.bind(
-              "export",
-              Void.class,
-              _ -> {
-                for (int step = 1; step <= 10; step++) {
-                  Taskbar.pause(800);
-                  application.progress(step / 10.0);
-                  window.emit("progress", step * 10);
-                }
-                application.progress(TaskbarProgress.none());
-                return null;
-              });
-          window.bind(
-              "unread",
-              Integer.class,
-              count -> {
-                application.badgeCount(count);
-                return null;
-              });
-          window.loadResource("taskbar/index.html");
-        });
+    ApplicationParameters parameters =
+        ApplicationParameters.builder().pageCapabilities(Set.of(PageCapability.TASKBAR)).build();
+    try (Application application = Application.create(parameters)) {
+      Window window = application.open(WindowParameters.of("Export", 560, 360));
+      window.bind(
+          "export",
+          Void.class,
+          _ -> {
+            for (int step = 1; step <= 10; step++) {
+              Taskbar.pause(800);
+              application.taskbar().progress(step / 10.0);
+              window.emit("progress", step * 10);
+            }
+            application.taskbar().progress(TaskbarProgress.none());
+            return null;
+          });
+      window.bind(
+          "unread",
+          Integer.class,
+          count -> {
+            application.taskbar().badgeCount(count);
+            return null;
+          });
+      window.loadResource("taskbar/index.html");
+      window.show();
+      application.run();
+    }
   }
 
   private static void pause(long millis) {

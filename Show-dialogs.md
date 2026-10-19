@@ -11,20 +11,24 @@ dialog](6.-Export-notes-through-a-native-dialog) shows the save dialog; this gui
 ```java
 public class Dialogs {
   public static void main(String[] args) {
-    Application.launch(
-        WindowParameters.of("Dialogs", 600, 460),
-        window -> {
-          window.bind("pickPhotos", Void.class, _ -> Dialogs.pickPhotos(window));
-          window.bind("clearAll", Void.class, _ -> Dialogs.clearAll(window));
-          window.loadResource("dialogs/index.html");
-        });
+    ApplicationParameters parameters =
+        ApplicationParameters.builder().pageCapabilities(Set.of(PageCapability.DIALOGS)).build();
+    try (Application application = Application.create(parameters)) {
+      Window window = application.open(WindowParameters.of("Dialogs", 600, 460));
+      window.bind("pickPhotos", Void.class, _ -> Dialogs.pickPhotos(window));
+      window.bind("clearAll", Void.class, _ -> Dialogs.clearAll(window));
+      window.loadResource("dialogs/index.html");
+      window.show();
+      application.run();
+    }
   }
 
   /** Photos to open, several at once, of two types. */
   private static List<String> pickPhotos(Window window) {
     List<Path> photos =
         window
-            .showOpenDialog(
+            .dialogs()
+            .open(
                 OpenDialogParameters.builder()
                     .title("Pick photos")
                     .multiple(true)
@@ -37,7 +41,8 @@ public class Dialogs {
   /** Asks before it does something that can't be undone. */
   private static Boolean clearAll(Window window) {
     return window
-        .showMessageDialog(
+        .dialogs()
+        .message(
             MessageDialogParameters.builder()
                 .title("Clear the list")
                 .message("Clear every photo from the list?")
@@ -52,11 +57,11 @@ public class Dialogs {
 
 | Dialog | Method | Result |
 |---|---|---|
-| Open files or folders | `showOpenDialog(OpenDialogParameters)`: `title`, `directory`, `fileTypes`, `multiple`, `directories` | The picked paths, none for a cancel |
-| Save | `showSaveDialog(SaveDialogParameters)`: `title`, `directory`, `fileName`, `fileTypes` | The path, or empty |
-| Message | `showMessageDialog(MessageDialogParameters)`: `title`, `message`, `detail`, `level`, `buttons` | `true` for OK or yes |
+| Open files or folders | `open(OpenDialogParameters)`: `title`, `directory`, `fileTypes`, `multiple`, `directories` | The picked paths, none for a cancel |
+| Save | `save(SaveDialogParameters)`: `title`, `directory`, `fileName`, `fileTypes` | The path, or empty |
+| Message | `message(MessageDialogParameters)`: `title`, `message`, `detail`, `level`, `buttons` | `true` for OK or yes |
 
-The short forms cover the common cases: `pickFile(types)`, `pickFiles(types)`, `pickFolder()`,
+The short forms of `window.dialogs()` cover the common cases: `pickFile(types)`, `pickFiles(types)`, `pickFolder()`,
 `pickSaveFile(name, types)`, `alert(message)`, and `confirm(message)`. `level` is `INFO`,
 `WARNING`, `ERROR`, or `QUESTION`, and `buttons` is `OK`, `OK_CANCEL`, or `YES_NO`. Every dialog
 returns a `CompletableFuture`; cancelling it closes the dialog.

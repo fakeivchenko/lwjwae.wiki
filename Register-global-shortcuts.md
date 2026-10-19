@@ -16,7 +16,8 @@ public class Shortcuts {
         window -> {
           window
               .application()
-              .globalShortcut(
+              .shortcuts()
+              .register(
                   "CmdOrCtrl+Shift+Space",
                   () -> {
                     window.focus();
@@ -37,7 +38,7 @@ lwjwae.listen("summoned", ({ payload }) => {
 });
 ```
 
-`globalShortcut` returns an `EventSubscription`. Call `close()` on it to give the shortcut back;
+`register` returns an `EventSubscription`. Call `close()` on it to give the shortcut back;
 otherwise, the shortcut stays with the application until it closes. The handler runs off the UI
 thread, so it can block or call back into a window.
 
@@ -59,12 +60,12 @@ without one.
 
 ## When the keys are taken
 
-If another application already holds the shortcut, `globalShortcut` throws
+If another application already holds the shortcut, `register` throws
 `ShortcutUnavailableException`. Catch it and offer the user other keys:
 
 ```java
 try {
-  application.globalShortcut("CmdOrCtrl+Shift+Space", window::focus);
+  application.shortcuts().register("CmdOrCtrl+Shift+Space", window::focus);
 } catch (ShortcutUnavailableException e) {
   window.emit("shortcutTaken", e.getMessage());
 }
@@ -81,7 +82,7 @@ try {
 
 ## Good to know
 
-- On Wayland, `globalShortcut` returns before the user confirms, and a shortcut that the user turns
+- On Wayland, `register` returns before the user confirms, and a shortcut that the user turns
   down never runs.
 - `window.focus()` from the handler brings the window to the front where the portal hands on the
   activation token of the key press, as GNOME does. KDE Plasma hands none on, so there the window

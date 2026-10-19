@@ -12,30 +12,30 @@ from the page.
 ```java
 public class Menus {
   public static void main(String[] args) {
-    Application.launch(
-        WindowParameters.of("Menus", 620, 440),
-        window -> {
-          window
-              .application()
-              .menu(
-                  MenuItem.submenu(
-                      "File",
-                      MenuItem.of("New note", "CmdOrCtrl+N", () -> window.emit("command", "new")),
-                      MenuItem.of("Export", "CmdOrCtrl+E", () -> window.emit("command", "export")),
-                      MenuItem.separator(),
-                      MenuItem.role(MenuRole.QUIT)),
-                  MenuItem.editMenu(),
-                  MenuItem.submenu(
-                      "View",
-                      MenuItem.checkbox(
-                          "Show done", true, shown -> window.emit("showDone", shown))));
-          window.contextMenu(
-              MenuItem.of("Mark as done", () -> window.emit("command", "done")),
-              MenuItem.of("Delete", () -> window.emit("command", "delete")),
+    ApplicationParameters parameters =
+        ApplicationParameters.builder().pageCapabilities(Set.of(PageCapability.MENUS)).build();
+    try (Application application = Application.create(parameters)) {
+      Window window = application.open(WindowParameters.of("Menus", 620, 440));
+      application.menu(
+          MenuItem.submenu(
+              "File",
+              MenuItem.of("New note", "CmdOrCtrl+N", () -> window.emit("command", "new")),
+              MenuItem.of("Export", "CmdOrCtrl+E", () -> window.emit("command", "export")),
               MenuItem.separator(),
-              MenuItem.role(MenuRole.SELECT_ALL));
-          window.loadResource("menus/index.html");
-        });
+              MenuItem.role(MenuRole.QUIT)),
+          MenuItem.editMenu(),
+          MenuItem.submenu(
+              "View",
+              MenuItem.checkbox("Show done", true, shown -> window.emit("showDone", shown))));
+      window.menus().context(
+          MenuItem.of("Mark as done", () -> window.emit("command", "done")),
+          MenuItem.of("Delete", () -> window.emit("command", "delete")),
+          MenuItem.separator(),
+          MenuItem.role(MenuRole.SELECT_ALL));
+      window.loadResource("menus/index.html");
+      window.show();
+      application.run();
+    }
   }
 }
 ```
@@ -56,12 +56,12 @@ come before the page: a page that listens to <kbd>Ctrl</kbd>+<kbd>S</kbd> itself
 <kbd>Ctrl</kbd>+<kbd>S</kbd> of an entry. The keys of an editing role stay with the page, so text
 fields keep their copy and paste.
 
-`window.menu(...)` gives one window a menu bar of its own, and an empty list takes the bar away from
-that window. `window.useApplicationMenu()` goes back to the menu bar of the application.
+`window.menus().bar(...)` gives one window a menu bar of its own, and an empty list takes the bar away from
+that window. `window.menus().useApplicationBar()` goes back to the menu bar of the application.
 
 ## Add a context menu
 
-`window.contextMenu` replaces the menu that the engine opens on a right click:
+`window.menus().context` replaces the menu that the engine opens on a right click:
 
 ![A context menu over the page, on Linux and on Windows 11](images/guide-context-menus.png)
 
@@ -71,7 +71,7 @@ menu keeps its state from one opening to the next. The accelerators of a context
 shown, because a context menu has no keys.
 
 To open a menu from Java at the pointer, such as for a button of a custom title bar, call
-`window.showContextMenu(items...)`. Its future completes when the menu closes.
+`window.menus().popup(items...)`. Its future completes when the menu closes.
 
 ## Open a menu from the page
 

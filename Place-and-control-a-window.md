@@ -10,8 +10,13 @@ state as it changes, lists the screens, and moves itself into the corner of its 
 ```java
 public class WindowControl {
   public static void main(String[] args) {
-    // The name gives the application a place to remember its windows in.
-    ApplicationParameters parameters = ApplicationParameters.builder().name("Window Control").build();
+    // The name gives the application a place to remember its windows in, and the page controls its
+    // window through lwjwae.window.
+    ApplicationParameters parameters =
+        ApplicationParameters.builder()
+            .name("Window Control")
+            .pageCapabilities(Set.of(PageCapability.WINDOW))
+            .build();
     try (Application application = Application.create(parameters)) {
       Window window =
           application.show(
