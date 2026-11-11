@@ -16,7 +16,7 @@ public class Dialogs {
     try (Application application = Application.create(parameters)) {
       Window window = application.open(WindowParameters.of("Dialogs", 600, 460));
       window.bind("pickPhotos", Void.class, _ -> Dialogs.pickPhotos(window));
-      window.bind("clearAll", Void.class, _ -> Dialogs.clearAll(window));
+      window.bindAsync("clearAll", Void.class, _ -> Dialogs.clearAll(window));
       window.loadResource("dialogs/index.html");
       window.show();
       application.run();
@@ -39,7 +39,7 @@ public class Dialogs {
   }
 
   /** Asks before it does something that can't be undone. */
-  private static Boolean clearAll(Window window) {
+  private static CompletableFuture<Boolean> clearAll(Window window) {
     return window
         .dialogs()
         .message(
@@ -49,8 +49,7 @@ public class Dialogs {
                 .detail("The photos stay on the disk; only the list forgets them.")
                 .level(MessageLevel.WARNING)
                 .buttons(MessageButtons.OK_CANCEL)
-                .build())
-        .join();
+                .build());
   }
 }
 ```
@@ -65,6 +64,12 @@ The short forms of `window.dialogs()` cover the common cases: `pickFile(types)`,
 `pickSaveFile(name, types)`, `alert(message)`, and `confirm(message)`. `level` is `INFO`,
 `WARNING`, `ERROR`, or `QUESTION`, and `buttons` is `OK`, `OK_CANCEL`, or `YES_NO`. Every dialog
 returns a `CompletableFuture`; cancelling it closes the dialog.
+
+`pickPhotos` waits for its dialog with `join`, which is fine on the virtual thread of a binding.
+`clearAll` hands the future itself to `bindAsync` instead: the page gets the answer when the user
+does, and if the page abandons the call, the future is cancelled, which closes the dialog. A future
+made with `thenApply` doesn't pass that cancel on to the dialog, so `pickPhotos`, which converts the
+paths, keeps `join`.
 
 ## From the page
 

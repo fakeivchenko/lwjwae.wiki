@@ -127,6 +127,9 @@ list every type that crosses the bridge, and the types that they hold, in
 ## Good to know
 
 - A handler runs on a virtual thread, so it may block, as `add` would to write a file.
+- A handler that already has a future, such as a dialog or `HttpClient.sendAsync`, returns it from
+  `bindAsync(name, Class, handler)`: the promise settles when the future completes, and the future
+  is cancelled when the page abandons the call. See [Show dialogs](Show-dialogs).
 - A binding on the `Application` instead of a `Window` reaches every window, and its handler can
   take the window that called; see [Open several windows](Open-several-windows).
 - Without a codec, the typed methods fail with a message that says so, and the text methods keep
